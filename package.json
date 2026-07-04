@@ -1,0 +1,25 @@
+{
+  "name": "helpdesk-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server",
+    "core"
+  ],
+  "scripts": {
+    "dev:server": "bun --cwd server dev",
+    "dev:client": "bun --cwd client dev",
+    "build:core": "bun run --cwd core build",
+    "build": "bun run --cwd core build && bun run --cwd client build && bun run --cwd server build",
+    "start": "bun --cwd server db:migrate:prod && bun --cwd server start",
+    "install:all": "bun install",
+    "test:setup": "bun scripts/test-setup.ts",
+    "test:e2e": "bun run test:setup && bunx playwright test",
+    "test:install-browsers": "bunx playwright install"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "dotenv": "^17.4.2"
+  }
+}
